@@ -10,12 +10,14 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_subdirectory(JUCE)
 
-juce_add_gui_app(Capstone
-    PRODUCT_NAME "Capstone"
-)
+
+add_executable(Capstone)
 
 target_sources(Capstone PRIVATE
     Application/main.cpp
+    Application/DeviceManager.cpp
+    Application/AudioIO.cpp
+
 )
 
 target_link_libraries(Capstone PRIVATE
